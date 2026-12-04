@@ -71,28 +71,22 @@
         </li>
       </ul>
 
-      <div class="mt-4 flex gap-3">
-        <a
-          [href]="site.social.facebook"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary flex-1"
-        >
-          <app-icon name="facebook" [size]="18" />
-          Facebook
-          <span class="sr-only">(opens in a new tab)</span>
-        </a>
-        <a
-          [href]="site.social.x"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary flex-1"
-        >
-          <app-icon name="x" [size]="18" />
-          X
-          <span class="sr-only">(opens in a new tab)</span>
-        </a>
-      </div>
+      <ul class="mt-4 grid gap-3 min-[400px]:grid-cols-2" aria-label="Follow us">
+        @for (link of socialLinks; track link.network) {
+          <li>
+            <a
+              [href]="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary w-full justify-start gap-3 px-4"
+            >
+              <app-social-icon [network]="link.network" class="h-7 w-7 rounded-lg" />
+              {{ link.label }}
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+        }
+      </ul>
     </div>
 
     <div class="lg:col-span-7">

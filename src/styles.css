@@ -79,6 +79,16 @@
   --color-success-soft: #f0fdf4;
   --color-success-line: #bbf7d0;
 
+  /* Each network's own colours, used only by the .social-* classes for their logos. */
+  --color-brand-facebook: #0866ff;
+  --color-brand-instagram-yellow: #fdf497;
+  --color-brand-instagram-orange: #fd5949;
+  --color-brand-instagram-pink: #d6249f;
+  --color-brand-instagram-blue: #285aeb;
+  --color-brand-tiktok-cyan: #25f4ee;
+  --color-brand-tiktok-red: #fe2c55;
+  --color-brand-black: #000000;
+
   --font-display: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -471,6 +481,58 @@
 
   .segment-on {
     @apply text-ink-inverse;
+  }
+
+  /* A network's logo on its own colour: white marks, so each needs 3:1 against white. */
+  .social-tile {
+    @apply text-ink-inverse inline-flex shrink-0 items-center justify-center overflow-hidden;
+  }
+
+  .social-tile svg {
+    width: 60%;
+    height: 60%;
+  }
+
+  .social-facebook {
+    background-color: var(--color-brand-facebook);
+  }
+
+  /* The pale yellow stays in the bottom corner, clear of the white glyph. */
+  .social-instagram {
+    background-image: radial-gradient(
+      circle at 30% 107%,
+      var(--color-brand-instagram-yellow) 0%,
+      var(--color-brand-instagram-yellow) 4%,
+      var(--color-brand-instagram-orange) 28%,
+      var(--color-brand-instagram-pink) 60%,
+      var(--color-brand-instagram-blue) 92%
+    );
+  }
+
+  /* Black logos get a faint edge so they still read as tiles on the navy footer. */
+  .social-tiktok,
+  .social-x {
+    background-color: var(--color-brand-black);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  }
+
+  .social-tiktok .tiktok-cyan {
+    fill: var(--color-brand-tiktok-cyan);
+  }
+
+  .social-tiktok .tiktok-red {
+    fill: var(--color-brand-tiktok-red);
+  }
+
+  .social-link {
+    @apply inline-flex rounded-xl;
+    transition: transform var(--duration-micro) var(--ease-gentle);
+  }
+
+  @media (hover: hover) {
+    .social-link:hover {
+      transform: translateY(-2px);
+    }
   }
 
   .icon-btn {

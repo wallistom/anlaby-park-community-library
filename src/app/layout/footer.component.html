@@ -30,26 +30,16 @@
           </p>
         </address>
 
-        <div class="mt-5 flex items-center gap-2">
-          <a
-            [href]="site.social.facebook"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="border-line-inverse hover:border-orange-400 hover:text-orange-300 text-ink-on-dark flex h-10 w-10 items-center justify-center rounded-lg border transition-colors"
-          >
-            <span class="sr-only">Follow us on Facebook (opens in a new tab)</span>
-            <app-icon name="facebook" [size]="18" />
-          </a>
-          <a
-            [href]="site.social.x"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="border-line-inverse hover:border-orange-400 hover:text-orange-300 text-ink-on-dark flex h-10 w-10 items-center justify-center rounded-lg border transition-colors"
-          >
-            <span class="sr-only">Follow us on X (opens in a new tab)</span>
-            <app-icon name="x" [size]="18" />
-          </a>
-        </div>
+        <ul class="mt-6 flex flex-wrap items-center gap-3" aria-label="Follow us">
+          @for (link of socialLinks; track link.network) {
+            <li>
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="social-link">
+                <app-social-icon [network]="link.network" class="h-11 w-11 rounded-xl" />
+                <span class="sr-only">Follow us on {{ link.label }} (opens in a new tab)</span>
+              </a>
+            </li>
+          }
+        </ul>
       </div>
 
       <nav class="grid grid-cols-2 gap-6 sm:gap-8 lg:col-span-7" aria-label="Footer">
