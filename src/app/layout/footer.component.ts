@@ -1,16 +1,17 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IconComponent } from '../shared/icon.component';
-import { ADDRESS_ONE_LINE, SITE } from '../core/site.data';
+import { ADDRESS_ONE_LINE, SITE, SOCIAL_LINKS } from '../core/site.data';
+import { SocialIconComponent } from '../shared/social-icon.component';
 
 @Component({
   selector: 'app-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, IconComponent],
+  imports: [RouterLink, SocialIconComponent],
   templateUrl: './footer.component.html',
 })
 export class FooterComponent {
   protected readonly site = SITE;
+  protected readonly socialLinks = SOCIAL_LINKS;
   protected readonly addressOneLine = ADDRESS_ONE_LINE;
   protected readonly year = new Date().getFullYear();
 

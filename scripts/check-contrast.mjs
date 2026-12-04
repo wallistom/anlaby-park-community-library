@@ -112,6 +112,11 @@ const NON_TEXT = [
   ['orange-300', 'inverse', 'focus ring on navy bands'],
   ['orange-300', 'navy-950', 'focus ring in the trustee header'],
   ['orange-300', 'navy-800', 'focus ring on the active header link'],
+  ['ink-inverse', 'brand-facebook', 'Facebook logo'],
+  ['ink-inverse', 'brand-instagram-orange', 'Instagram logo, lightest colour under the glyph'],
+  ['ink-inverse', 'brand-instagram-pink', 'Instagram logo'],
+  ['ink-inverse', 'brand-instagram-blue', 'Instagram logo'],
+  ['ink-inverse', 'brand-black', 'TikTok and X logos'],
 ];
 
 let failures = 0;

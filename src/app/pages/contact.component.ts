@@ -5,14 +5,15 @@ import { PageHeroComponent } from '../shared/page-hero.component';
 import { IconComponent } from '../shared/icon.component';
 import { ApiService } from '../core/api.service';
 import { OpeningHoursService } from '../core/opening-hours.service';
-import { MAP_LINKS, SITE } from '../core/site.data';
+import { MAP_LINKS, SITE, SOCIAL_LINKS } from '../core/site.data';
+import { SocialIconComponent } from '../shared/social-icon.component';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
 @Component({
   selector: 'app-contact',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, ReactiveFormsModule, PageHeroComponent, IconComponent],
+  imports: [RouterLink, ReactiveFormsModule, PageHeroComponent, IconComponent, SocialIconComponent],
   templateUrl: './contact.component.html',
 })
 export class ContactComponent {
@@ -21,6 +22,7 @@ export class ContactComponent {
   private readonly fb = inject(FormBuilder);
 
   protected readonly site = SITE;
+  protected readonly socialLinks = SOCIAL_LINKS;
   protected readonly googleMapsUrl = MAP_LINKS.google;
   protected readonly emailParts = SITE.email.split('@');
 

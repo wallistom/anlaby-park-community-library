@@ -18,11 +18,23 @@ export const SITE = {
   email: 'admin@anlabyparkcommunitylibrary.com',
   social: {
     facebook: 'https://www.facebook.com/AnlabyParkCommunityLibrary',
+    instagram: 'https://www.instagram.com/anlabyparklibrary/',
+    tiktok: 'https://www.tiktok.com/@anlabyparklibrary',
     x: 'https://x.com/anlabyparklib',
   },
   volunteerCount: 60,
   annualRunningCost: 18000,
 } as const;
+
+export type SocialNetwork = keyof typeof SITE.social;
+
+/** The library's social accounts, in the order the footer and Contact page show them. */
+export const SOCIAL_LINKS: readonly { network: SocialNetwork; label: string; url: string }[] = [
+  { network: 'facebook', label: 'Facebook', url: SITE.social.facebook },
+  { network: 'instagram', label: 'Instagram', url: SITE.social.instagram },
+  { network: 'tiktok', label: 'TikTok', url: SITE.social.tiktok },
+  { network: 'x', label: 'X', url: SITE.social.x },
+];
 
 export const ADDRESS_ONE_LINE = `${SITE.address.line1}, ${SITE.address.line2}, ${SITE.address.city} ${SITE.address.postcode}`;
 
